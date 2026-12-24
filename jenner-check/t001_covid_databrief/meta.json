@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_covid_databrief",
+  "source_file": "COVID19_DataBrief_eac721.sas",
+  "source_blob_sha": "42f24a0924d90c9a02a7a36fa0f11782c334849d",
+  "source_commit": "eba46e7c4c0b10293937ea1fad58b89730fd5011",
+  "notes": "Data brief script, byte-identical. mylib daily tables cd0531-cd0607 and region are 8-row stand-ins built in autoexec.sas (the original data is not in the repo)."
+}

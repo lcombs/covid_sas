@@ -1,0 +1,395 @@
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        MYLIB.CD0531           Observations          8
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/24/2026 14:50:28    Observation Length    64
+                          Last Modified        12/24/2026 14:50:28    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    127
+Filename            /tmp/work/r_027abe1ac4a54cf9a4093c2bf00f7401/work/323f0ec6-99be-454e-a39b-a03cdab79cf4/cd0531.parque
+                    t
+Release Created     1.5.148
+Host Created        LINUX
+Inode Number        16548026
+Access Permission   rw-r--r--
+File Size (bytes)   4965
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                        #    Variable                Type    Len
+
+                                        2    Confirmed               Num       8
+                                        3    Deaths                  Num       8
+                                        6    Hospitalization_Rate    Num       8
+                                        5    People_Hospitalized     Num       8
+                                        4    People_Tested           Num       8
+                                        1    Province_state          Char     20
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     2
+
+                      Province_                               People_       People_      Hospitalization_
+               Obs    state            Confirmed    Deaths     Tested    Hospitalized          Rate
+
+                1     Massachusetts      100006      6500      700000         9000             12.5
+                2     Connecticut         44004      4000      300000         8000             18.0
+                3     Georgia             52000      2300      500000         9500             14.2
+                4     Missouri            14001       800      250000         2500             11.0
+                5     Washington          25003      1200      450000         3200              9.5
+                6     California         120003      4500     1200000        15000             10.1
+                7     Puerto Rico          3004       140       50000            .               .
+                8     Texas               70005      1800      900000         5500              8.7
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     3
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : Confirmed
+
+                                          N             Mean               Sum
+                                          ------------------------------------
+                                          8    53503.2500000    428026.0000000
+                                          ------------------------------------
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        MYLIB.CD0607           Observations          8
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/24/2026 14:50:28    Observation Length    64
+                          Last Modified        12/24/2026 14:50:28    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    127
+Filename            /tmp/work/r_027abe1ac4a54cf9a4093c2bf00f7401/work/323f0ec6-99be-454e-a39b-a03cdab79cf4/cd0607.parque
+                    t
+Release Created     1.5.148
+Host Created        LINUX
+Inode Number        16548040
+Access Permission   rw-r--r--
+File Size (bytes)   4965
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                        #    Variable                Type    Len
+
+                                        2    Confirmed               Num       8
+                                        3    Deaths                  Num       8
+                                        6    Hospitalization_Rate    Num       8
+                                        5    People_Hospitalized     Num       8
+                                        4    People_Tested           Num       8
+                                        1    Province_state          Char     20
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     5
+
+                      Province_                               People_       People_      Hospitalization_
+               Obs    state            Confirmed    Deaths     Tested    Hospitalized          Rate
+
+                1     Massachusetts      126606      6500      700000         9000             12.5
+                2     Connecticut         46804      4000      300000         8000             18.0
+                3     Georgia             56200      2300      500000         9500             14.2
+                4     Missouri            15401       800      250000         2500             11.0
+                5     Washington          27103      1200      450000         3200              9.5
+                6     California         134003      4500     1200000        15000             10.1
+                7     Puerto Rico          3074       140       50000            .               .
+                8     Texas               78405      1800      900000         5500              8.7
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     6
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : Confirmed
+
+                                          N             Mean               Sum
+                                          ------------------------------------
+                                          8    60949.5000000    487596.0000000
+                                          ------------------------------------
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     7
+
+                      Province_                               People_       People_      Hospitalization_
+               Obs    state            Confirmed    Deaths     Tested    Hospitalized          Rate
+
+                1     Massachusetts      100006      6500      700000         9000             12.5
+                2     Connecticut         44004      4000      300000         8000             18.0
+                3     Georgia             52000      2300      500000         9500             14.2
+                4     Missouri            14001       800      250000         2500             11.0
+                5     Washington          25003      1200      450000         3200              9.5
+                6     California         120003      4500     1200000        15000             10.1
+                7     Puerto Rico          3004       140       50000            .               .
+                8     Texas               70005      1800      900000         5500              8.7
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     8
+
+                                                  Province_        Confirmed_
+                                           Obs    state               day0
+
+                                            1     California         120003
+                                            2     Connecticut         44004
+                                            3     Georgia             52000
+                                            4     Massachusetts      100006
+                                            5     Missouri            14001
+                                            6     Puerto Rico          3004
+                                            7     Texas               70005
+                                            8     Washington          25003
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026     9
+
+        Province_     Confirmed_ Confirmed_ Confirmed_ Confirmed_ Confirmed_ Confirmed_ Confirmed_ Confirmed_
+    Obs state            day0       day1       day2       day3       day4       day5       day6       day7    Region
+
+     1  California      120003     122006     124002     126005     128001     130004     132000     134003   West
+     2  Connecticut      44004      44401      44805      45202      45606      46003      46400      46804   NE
+     3  Georgia          52000      52600      53200      53800      54400      55000      55600      56200   South
+     4  Massachusetts   100006     103805     107604     111403     115202     119001     122800     126606   NE
+     5  Missouri         14001      14202      14403      14604      14805      15006      15200      15401   MW
+     6  Puerto Rico       3004       3011       3025       3032       3046       3053       3060       3074   Other
+     7  Texas            70005      71203      72401      73606      74804      76002      77200      78405   South
+     8  Washington       25003      25306      25602      25905      26201      26504      26800      27103   West
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    10
+
+                                                  The MEANS Procedure
+
+                                             Variable     N             Sum
+                                             ------------------------------
+                                             newcases1    8    8508.0000000
+                                             newcases2    8    8508.0000000
+                                             newcases3    8    8515.0000000
+                                             newcases4    8    8508.0000000
+                                             newcases5    8    8508.0000000
+                                             newcases6    8    8487.0000000
+                                             newcases7    8    8536.0000000
+                                             ------------------------------
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    11
+
+                      Province_                               People_       People_      Hospitalization_
+               Obs    state            Confirmed    Deaths     Tested    Hospitalized          Rate
+
+                1     California         120003      4500     1200000        15000             10.1
+                2     Connecticut         44004      4000      300000         8000             18.0
+                3     Georgia             52000      2300      500000         9500             14.2
+                4     Massachusetts      100006      6500      700000         9000             12.5
+                5     Missouri            14001       800      250000         2500             11.0
+                6     Puerto Rico          3004       140       50000            .               .
+                7     Texas               70005      1800      900000         5500              8.7
+                8     Washington          25003      1200      450000         3200              9.5
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    12
+
+                 Province_                               People_       People_      Hospitalization_
+          Obs    state            Confirmed    Deaths     Tested    Hospitalized          Rate          Region
+
+           1     California         120003      4500     1200000        15000             10.1          West
+           2     Connecticut         44004      4000      300000         8000             18.0          NE
+           3     Georgia             52000      2300      500000         9500             14.2          South
+           4     Massachusetts      100006      6500      700000         9000             12.5          NE
+           5     Missouri            14001       800      250000         2500             11.0          MW
+           6     Puerto Rico          3004       140       50000            .               .           Other
+           7     Texas               70005      1800      900000         5500              8.7          South
+           8     Washington          25003      1200      450000         3200              9.5          West
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    13
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : Hospitalization_Rate
+
+                                 N
+                 Region        Obs    N            Mean         Std Dev         Minimum         Maximum
+                 --------------------------------------------------------------------------------------
+                 MW              1    1      11.0000000               .      11.0000000      11.0000000
+
+                 NE              2    2      15.2500000       3.8890873      12.5000000      18.0000000
+
+                 Other           1    0               .               .               .               .
+
+                 South           2    2      11.4500000       3.8890873       8.7000000      14.2000000
+
+                 West            2    2       9.8000000       0.4242641       9.5000000      10.1000000
+                 --------------------------------------------------------------------------------------
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    14
+
+                 Province_                               People_       People_      Hospitalization_
+          Obs    state            Confirmed    Deaths     Tested    Hospitalized          Rate          Region
+
+           1     California         134003      4500     1200000        15000             10.1          West
+           2     Connecticut         46804      4000      300000         8000             18.0          NE
+           3     Georgia             56200      2300      500000         9500             14.2          South
+           4     Massachusetts      126606      6500      700000         9000             12.5          NE
+           5     Missouri            15401       800      250000         2500             11.0          MW
+           6     Puerto Rico          3074       140       50000            .               .           Other
+           7     Texas               78405      1800      900000         5500              8.7          South
+           8     Washington          27103      1200      450000         3200              9.5          West
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    15
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : Hospitalization_Rate
+
+                                 N
+                 Region        Obs    N            Mean         Std Dev         Minimum         Maximum
+                 --------------------------------------------------------------------------------------
+                 MW              1    1      11.0000000               .      11.0000000      11.0000000
+
+                 NE              2    2      15.2500000       3.8890873      12.5000000      18.0000000
+
+                 Other           1    0               .               .               .               .
+
+                 South           2    2      11.4500000       3.8890873       8.7000000      14.2000000
+
+                 West            2    2       9.8000000       0.4242641       9.5000000      10.1000000
+                 --------------------------------------------------------------------------------------
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    16
+
+            P          C      C      C      C      C      C      C      C
+            r          o      o      o      o      o      o      o      o
+            o          n      n      n      n      n      n      n      n
+            v          f      f      f      f      f      f      f      f
+            i          i      i      i      i      i      i      i      i
+            n          r      r      r      r      r      r      r      r           n    n    n    n    n    n    n
+            c          m      m      m      m      m      m      m      m           e    e    e    e    e    e    e
+            e          e      e      e      e      e      e      e      e           w    w    w    w    w    w    w
+            _          d      d      d      d      d      d      d      d     R     c    c    c    c    c    c    c
+            s          _      _      _      _      _      _      _      _     e     a    a    a    a    a    a    a
+            t          d      d      d      d      d      d      d      d     g     s    s    s    s    s    s    s
+    O       a          a      a      a      a      a      a      a      a     i     e    e    e    e    e    e    e
+    b       t          y      y      y      y      y      y      y      y     o     s    s    s    s    s    s    s
+    s       e          0      1      2      3      4      5      6      7     n     1    2    3    4    5    6    7
+
+    1 Puerto Rico     3004   3011   3025   3032   3046   3053   3060   3074 Other    7   14    7   14    7    7   14
+    2 Missouri       14001  14202  14403  14604  14805  15006  15200  15401 MW     201  201  201  201  201  194  201
+    3 Washington     25003  25306  25602  25905  26201  26504  26800  27103 West   303  296  303  296  303  296  303
+    4 Connecticut    44004  44401  44805  45202  45606  46003  46400  46804 NE     397  404  397  404  397  397  404
+    5 Georgia        52000  52600  53200  53800  54400  55000  55600  56200 South  600  600  600  600  600  600  600
+    6 Texas          70005  71203  72401  73606  74804  76002  77200  78405 South 1198 1198 1205 1198 1198 1198 1205
+    7 California    120003 122006 124002 126005 128001 130004 132000 134003 West  2003 1996 2003 1996 2003 1996 2003
+    8 Massachusetts 100006 103805 107604 111403 115202 119001 122800 126606 NE    3799 3799 3799 3799 3799 3799 3806
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    17
+
+            P          C      C      C      C      C      C      C      C
+            r          o      o      o      o      o      o      o      o
+            o          n      n      n      n      n      n      n      n
+            v          f      f      f      f      f      f      f      f
+            i          i      i      i      i      i      i      i      i
+            n          r      r      r      r      r      r      r      r           n    n    n    n    n    n    n
+            c          m      m      m      m      m      m      m      m           e    e    e    e    e    e    e
+            e          e      e      e      e      e      e      e      e           w    w    w    w    w    w    w
+            _          d      d      d      d      d      d      d      d     R     c    c    c    c    c    c    c
+            s          _      _      _      _      _      _      _      _     e     a    a    a    a    a    a    a
+            t          d      d      d      d      d      d      d      d     g     s    s    s    s    s    s    s
+    O       a          a      a      a      a      a      a      a      a     i     e    e    e    e    e    e    e
+    b       t          y      y      y      y      y      y      y      y     o     s    s    s    s    s    s    s
+    s       e          0      1      2      3      4      5      6      7     n     1    2    3    4    5    6    7
+
+    1 Puerto Rico     3004   3011   3025   3032   3046   3053   3060   3074 Other    7   14    7   14    7    7   14
+    2 Missouri       14001  14202  14403  14604  14805  15006  15200  15401 MW     201  201  201  201  201  194  201
+    3 Washington     25003  25306  25602  25905  26201  26504  26800  27103 West   303  296  303  296  303  296  303
+    4 Connecticut    44004  44401  44805  45202  45606  46003  46400  46804 NE     397  404  397  404  397  397  404
+    5 Georgia        52000  52600  53200  53800  54400  55000  55600  56200 South  600  600  600  600  600  600  600
+    6 Texas          70005  71203  72401  73606  74804  76002  77200  78405 South 1198 1198 1205 1198 1198 1198 1205
+    7 California    120003 122006 124002 126005 128001 130004 132000 134003 West  2003 1996 2003 1996 2003 1996 2003
+    8 Massachusetts 100006 103805 107604 111403 115202 119001 122800 126606 NE    3799 3799 3799 3799 3799 3799 3806
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    18
+
+         P          C      C      C      C      C      C      C      C                                              n
+         r          o      o      o      o      o      o      o      o                                              e
+         o          n      n      n      n      n      n      n      n                                              w
+         v          f      f      f      f      f      f      f      f                                              c
+         i          i      i      i      i      i      i      i      i                                              a
+         n          r      r      r      r      r      r      r      r           n    n    n    n    n    n    n    s
+         c          m      m      m      m      m      m      m      m           e    e    e    e    e    e    e    e
+         e          e      e      e      e      e      e      e      e           w    w    w    w    w    w    w    s
+         _          d      d      d      d      d      d      d      d     R     c    c    c    c    c    c    c    _
+         s          _      _      _      _      _      _      _      _     e     a    a    a    a    a    a    a    t
+         t          d      d      d      d      d      d      d      d     g     s    s    s    s    s    s    s    o
+ O       a          a      a      a      a      a      a      a      a     i     e    e    e    e    e    e    e    t
+ b       t          y      y      y      y      y      y      y      y     o     s    s    s    s    s    s    s    a
+ s       e          0      1      2      3      4      5      6      7     n     1    2    3    4    5    6    7    l
+
+ 1 Puerto Rico     3004   3011   3025   3032   3046   3053   3060   3074 Other    7   14    7   14    7    7   14    70
+ 2 Missouri       14001  14202  14403  14604  14805  15006  15200  15401 MW     201  201  201  201  201  194  201  1400
+ 3 Washington     25003  25306  25602  25905  26201  26504  26800  27103 West   303  296  303  296  303  296  303  2100
+ 4 Connecticut    44004  44401  44805  45202  45606  46003  46400  46804 NE     397  404  397  404  397  397  404  2800
+ 5 Georgia        52000  52600  53200  53800  54400  55000  55600  56200 South  600  600  600  600  600  600  600  4200
+ 6 Texas          70005  71203  72401  73606  74804  76002  77200  78405 South 1198 1198 1205 1198 1198 1198 1205  8400
+ 7 California    120003 122006 124002 126005 128001 130004 132000 134003 West  2003 1996 2003 1996 2003 1996 2003 14000
+ 8 Massachusetts 100006 103805 107604 111403 115202 119001 122800 126606 NE    3799 3799 3799 3799 3799 3799 3806 26600
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    19
+
+            P          C      C      C      C      C      C      C      C
+            r          o      o      o      o      o      o      o      o
+            o          n      n      n      n      n      n      n      n
+            v          f      f      f      f      f      f      f      f
+            i          i      i      i      i      i      i      i      i
+            n          r      r      r      r      r      r      r      r           n    n    n    n    n    n    n
+            c          m      m      m      m      m      m      m      m           e    e    e    e    e    e    e
+            e          e      e      e      e      e      e      e      e           w    w    w    w    w    w    w
+            _          d      d      d      d      d      d      d      d     R     c    c    c    c    c    c    c
+            s          _      _      _      _      _      _      _      _     e     a    a    a    a    a    a    a
+            t          d      d      d      d      d      d      d      d     g     s    s    s    s    s    s    s
+    O       a          a      a      a      a      a      a      a      a     i     e    e    e    e    e    e    e
+    b       t          y      y      y      y      y      y      y      y     o     s    s    s    s    s    s    s
+    s       e          0      1      2      3      4      5      6      7     n     1    2    3    4    5    6    7
+
+    1 Puerto Rico     3004   3011   3025   3032   3046   3053   3060   3074 Other    7   14    7   14    7    7   14
+    2 Missouri       14001  14202  14403  14604  14805  15006  15200  15401 MW     201  201  201  201  201  194  201
+    3 Washington     25003  25306  25602  25905  26201  26504  26800  27103 West   303  296  303  296  303  296  303
+    4 Connecticut    44004  44401  44805  45202  45606  46003  46400  46804 NE     397  404  397  404  397  397  404
+    5 Georgia        52000  52600  53200  53800  54400  55000  55600  56200 South  600  600  600  600  600  600  600
+    6 Texas          70005  71203  72401  73606  74804  76002  77200  78405 South 1198 1198 1205 1198 1198 1198 1205
+    7 California    120003 122006 124002 126005 128001 130004 132000 134003 West  2003 1996 2003 1996 2003 1996 2003
+    8 Massachusetts 100006 103805 107604 111403 115202 119001 122800 126606 NE    3799 3799 3799 3799 3799 3799 3806
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    20
+
+            Province_
+     Obs    state          newcases1    newcases2    newcases3    newcases4    newcases5    newcases6    newcases7
+
+      1     Puerto Rico         7           14            7           14            7            7           14
+      2     Missouri          201          201          201          201          201          194          201
+      3     Washington        303          296          303          296          303          296          303
+      4     Connecticut       397          404          397          404          397          397          404
+      5     Georgia           600          600          600          600          600          600          600
+
+                                                   The Jenner System             14:50 Thursday, December 24, 2026    21
+
+                                        Puerto_
+                    Obs     _NAME_        Rico     Missouri    Washington    Connecticut    Georgia
+
+                     1     newcases1        7         201          303           397          600
+                     2     newcases2       14         201          296           404          600
+                     3     newcases3        7         201          303           397          600
+                     4     newcases4       14         201          296           404          600
+                     5     newcases5        7         201          303           397          600
+                     6     newcases6        7         194          296           397          600
+                     7     newcases7       14         201          303           404          600
+
