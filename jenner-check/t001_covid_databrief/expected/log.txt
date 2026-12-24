@@ -1,0 +1,849 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the author's mylib: nine small daily tables (cd0531-cd0607) and a region table */
+4          libname mylib (work);
+NOTE: Libref MYLIB was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_027abe1ac4a54cf9a4093c2bf00f7401/work/323f0ec6-99be-454e-a39b-a03cdab79cf4
+5          data base;
+6            input Province_state &$20. Confirmed Deaths People_Tested People_Hospitalized Hospitalization_Rate step;
+7            datalines;
+16         ;
+17         run;
+
+NOTE: The data set WORK.BASE has 8 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18         %macro mk;
+19           %let ds=cd0531 cd0601 cd0602 cd0603 cd0604 cd0605 cd0606 cd0607;
+20           %do i=1 %to 8;
+21             %let d=%scan(&ds,&i);
+22             data mylib.&d;
+23               set base;
+24               Confirmed = Confirmed + (&i-1)*step + mod(&i*length(Province_state),7);
+25               drop step;
+26             run;
+27           %end;
+28         %mend;
+29         %mk;
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0531 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0601 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0602 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0603 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0604 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0605 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0606 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.BASE.
+NOTE: The data set MYLIB.CD0607 has 8 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+30         data mylib.region;
+31           input Province_state &$20. Region :$10.;
+32           datalines;
+41         ;
+42         run;
+
+NOTE: The data set MYLIB.REGION has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         /********************************************
+45
+46         PURPOSE: COVID-19 Data Brief / STEP 1
+47
+48         DATA SETS:
+49         ●	Eight (8) SAS datasets with daily COVID-19 information for the study period (“cd0601”- “cd0607”) and for the day prior to the start of the study period (“cd0531”)
+50         ●	One (1) SAS dataset indicating region for each U.S. state/territory, based on U.S. Census classification (“region”)
+51
+52         PROGRAMMER: Elizabeth Combs
+53
+54         DATE DUE : 7/27/2020
+55
+56         ********************************************/
+57
+58
+59         *First, let’s examine the data for the entire United States, i.e., all states and territories:
+60
+61         1.	What was the total number of (a) tests, (b) confirmed cases, (c) hospitalizations, and (d) deaths recorded in the U.S. at the beginning of the study period (on June 1)? ;
+62         * selected (b) confirmed cases;
+63         proc contents data=mylib.cd0531;
+64         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65         * NOTE: The data set mylib.cd0601 has 58 observations and 19 variables.;
+66
+67         proc print data=mylib.cd0531 (obs=10);
+68         run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0531.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc means data=mylib.cd0531 n  mean sum;
+71         var Confirmed;
+72         run;
+NOTE: There were 8 observations read from the data set MYLIB.CD0531.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         * Confirmed:1790172.00 on May 31 (beginning);
+75         * Confirmed:1811020.00 on Jun 1;
+76
+77         *What was the total number of (a) tests, (b) confirmed cases, (c) hospitalizations, and (d) deaths recorded in the U.S. at the end of the study period (on June 7)? 1 point ;
+78         * selected (b) confirmed cases;
+79         proc contents data=mylib.cd0607;
+80         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         proc print data=mylib.cd0607 (obs=10);
+83         run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0607.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         proc means data=mylib.cd0607 n  mean sum;
+86         var Confirmed;
+87         run;
+NOTE: There were 8 observations read from the data set MYLIB.CD0607.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         * Confirmed:1943882, Deaths:110528,	People_Tested:20235678,	People_Hospitalized: 216906;
+89
+90         *Next, merge all datasets provided into one combined dataset. Compute the number of new tests, new confirmed cases, and new deaths for each day of the study period (June 1-7, 2020) by subtracting the total number recorded the day before from the total number reported that day.
+91         2.	How did the total daily number of new tests, new confirmed cases, and new deaths change over time in the U.S. during the study period (June 1-7, 2020)? Did these numbers increase, decrease, or pretty much stay the same? 6 points;
+92
+93         * wide merge:;
+94         * first, change the variable  name for confirmed by day so that we can merge by province_state;
+95
+96         * day0;
+97         data day_0;
+98         set mylib.cd0531;
+99         *rename variables;
+100        Confirmed_day0=Confirmed;
+101        *dataset only has those variables;
+102        keep Confirmed_day0 province_state;
+103        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0531.
+NOTE: The data set WORK.DAY_0 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+104
+105        *sort before merging;
+106        proc sort data=day_0;
+107        by Province_state;
+108
+109        proc print data=mylib.cd0531;
+NOTE: There were 8 observations read from the data set WORK.DAY_0.
+NOTE: The data set WORK.DAY_0 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0531.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        proc print data=day_0;
+113        run;
+
+NOTE: There were 8 observations read from the data set WORK.DAY_0.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114
+115        * day1;
+116        data day_1;
+117        set mylib.cd0601;
+118        *rename variables;
+119        Confirmed_day1=Confirmed;
+120        *dataset only has those variables;
+121        keep Confirmed_day1 province_state;
+122        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0601.
+NOTE: The data set WORK.DAY_1 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+123
+124        *sort before merging;
+125        proc sort data=day_1;
+126        by Province_state;
+127
+128        * day2;
+129        data day_2;
+NOTE: There were 8 observations read from the data set WORK.DAY_1.
+NOTE: The data set WORK.DAY_1 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+130        set mylib.cd0602;
+131        *rename variables;
+132        Confirmed_day2=Confirmed;
+133        *dataset only has those variables;
+134        keep Confirmed_day2 province_state;
+135        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0602.
+NOTE: The data set WORK.DAY_2 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+136
+137        *sort before merging;
+138        proc sort data=day_2;
+139        by Province_state;
+140
+141        * day3;
+142        data day_3;
+NOTE: There were 8 observations read from the data set WORK.DAY_2.
+NOTE: The data set WORK.DAY_2 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143        set mylib.cd0603;
+144        *rename variables;
+145        Confirmed_day3=Confirmed;
+146        *dataset only has those variables;
+147        keep Confirmed_day3 province_state;
+148        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0603.
+NOTE: The data set WORK.DAY_3 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+149
+150        *sort before merging;
+151        proc sort data=day_3;
+152        by Province_state;
+153
+154        * day4;
+155        data day_4;
+NOTE: There were 8 observations read from the data set WORK.DAY_3.
+NOTE: The data set WORK.DAY_3 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156        set mylib.cd0604;
+157        *rename variables;
+158        Confirmed_day4=Confirmed;
+159        *dataset only has those variables;
+160        keep Confirmed_day4 province_state;
+161        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0604.
+NOTE: The data set WORK.DAY_4 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+162
+163        *sort before merging;
+164        proc sort data=day_4;
+165        by Province_state;
+166
+167        * day5;
+168        data day_5;
+NOTE: There were 8 observations read from the data set WORK.DAY_4.
+NOTE: The data set WORK.DAY_4 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+169        set mylib.cd0605;
+170        *rename variables;
+171        Confirmed_day5=Confirmed;
+172        *dataset only has those variables;
+173        keep Confirmed_day5 province_state;
+174        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0605.
+NOTE: The data set WORK.DAY_5 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+175
+176        *sort before merging;
+177        proc sort data=day_5;
+178        by Province_state;
+179
+180        * day6;
+181        data day_6;
+NOTE: There were 8 observations read from the data set WORK.DAY_5.
+NOTE: The data set WORK.DAY_5 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+182        set mylib.cd0606;
+183        *rename variables;
+184        Confirmed_day6=Confirmed;
+185        *dataset only has those variables;
+186        keep Confirmed_day6 province_state;
+187        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0606.
+NOTE: The data set WORK.DAY_6 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+188
+189        *sort before merging;
+190        proc sort data=day_6;
+191        by Province_state;
+192
+193        * day7;
+194        data day_7;
+NOTE: There were 8 observations read from the data set WORK.DAY_6.
+NOTE: The data set WORK.DAY_6 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+195        set mylib.cd0607;
+196        *rename variables;
+197        Confirmed_day7=Confirmed;
+198        *dataset only has those variables;
+199        keep Confirmed_day7 province_state;
+200        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0607.
+NOTE: The data set WORK.DAY_7 has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+201
+202        *sort before merging;
+203        proc sort data=day_7;
+204        by Province_state;
+205
+206        * region has province_state;
+207        proc sort data=mylib.region;
+NOTE: There were 8 observations read from the data set WORK.DAY_7.
+NOTE: The data set WORK.DAY_7 has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+208        by Province_state;
+209
+210        * merge daily data and region by province_state and save permanent;
+211        data mylib.daily_covid_cases;
+NOTE: There were 8 observations read from the data set MYLIB.REGION.
+NOTE: The data set MYLIB.REGION has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+212        merge day_0 day_1 day_2 day_3 day_4 day_5 day_6 day_7 mylib.region;
+213        by Province_state;
+214        run;
+
+NOTE: There were 8 observations read from the data set WORK.DAY_0.
+NOTE: There were 8 observations read from the data set WORK.DAY_1.
+NOTE: There were 8 observations read from the data set WORK.DAY_2.
+NOTE: There were 8 observations read from the data set WORK.DAY_3.
+NOTE: There were 8 observations read from the data set WORK.DAY_4.
+NOTE: There were 8 observations read from the data set WORK.DAY_5.
+NOTE: There were 8 observations read from the data set WORK.DAY_6.
+NOTE: There were 8 observations read from the data set WORK.DAY_7.
+NOTE: There were 8 observations read from the data set MYLIB.REGION.
+NOTE: The data set MYLIB.DAILY_COVID_CASES has 8 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+215
+216        proc print data=mylib.daily_covid_cases;
+217        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CASES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+218
+219        data mylib.daily_covid_change;
+220        set  mylib.daily_covid_cases;
+221        newcases1=Confirmed_day1-Confirmed_day0;
+222        newcases2=Confirmed_day2-Confirmed_day1;
+223        newcases3=Confirmed_day3-Confirmed_day2;
+224        newcases4=Confirmed_day4-Confirmed_day3;
+225        newcases5=Confirmed_day5-Confirmed_day4;
+226        newcases6=Confirmed_day6-Confirmed_day5;
+227        newcases7=Confirmed_day7-Confirmed_day6;
+228        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CASES.
+NOTE: The data set MYLIB.DAILY_COVID_CHANGE has 8 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+229
+230        *sum over the 58 entries to find the total for the US;
+231        proc means data=mylib.daily_covid_change n sum;
+232        var newcases1 newcases2 newcases3 newcases4 newcases5 newcases6 newcases7;
+233        run;
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+234        *stayed mostly the same with a spike on day5;
+235        * external Excel analysis of output: mean = 21959, std = 3845
+236
+237        *Second, let’s investigate the data by region.
+238        3.	At the beginning of the study period (on June 1, 2020), how did the average hospitalization rate compare across the five regions of the U.S.? In other words, which region had the highest and which region had the lowest average (mean) hospitalization rate? Please answer the same question for the last day of the study period (June 7, 2020). 4 points;
+239
+240        *day1;
+241        proc sort data=mylib.cd0531;
+242        by Province_state;
+243        run;
+NOTE: There were 8 observations read from the data set MYLIB.CD0531.
+NOTE: The data set MYLIB.CD0531 has 8 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+244
+245        proc print data=mylib.cd0531;
+246        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0531.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+247
+248        proc sort data=mylib.region;
+249        by Province_state;
+250        run;
+NOTE: There were 8 observations read from the data set MYLIB.REGION.
+NOTE: The data set MYLIB.REGION has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+251
+252        data day1_hosp_reg;
+253        merge mylib.cd0531 mylib.region;
+254        by Province_state;
+255        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0531.
+NOTE: There were 8 observations read from the data set MYLIB.REGION.
+NOTE: The data set WORK.DAY1_HOSP_REG has 8 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+256
+257        proc print data=day1_hosp_reg;
+258        run;
+
+NOTE: There were 8 observations read from the data set WORK.DAY1_HOSP_REG.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+259
+260        proc means data=day1_hosp_reg nway;
+261        class region;
+262        var hospitalization_rate;
+263        run;
+NOTE: There were 8 observations read from the data set WORK.DAY1_HOSP_REG.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+264
+265        *NE highest;
+266        *MW lowest;
+267        *Other - missing info;
+268
+269        *day7;
+270        proc sort data=mylib.cd0607;
+271        by Province_state;
+272        run;
+NOTE: There were 8 observations read from the data set MYLIB.CD0607.
+NOTE: The data set MYLIB.CD0607 has 8 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+273
+274        proc sort data=mylib.region;
+275        by Province_state;
+276        run;
+NOTE: There were 8 observations read from the data set MYLIB.REGION.
+NOTE: The data set MYLIB.REGION has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+277
+278        data day7_hosp_reg;
+279        merge mylib.cd0607 mylib.region;
+280        by Province_state;
+281        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.CD0607.
+NOTE: There were 8 observations read from the data set MYLIB.REGION.
+NOTE: The data set WORK.DAY7_HOSP_REG has 8 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+282
+283        proc print data=day7_hosp_reg;
+284        run;
+
+NOTE: There were 8 observations read from the data set WORK.DAY7_HOSP_REG.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+285
+286        proc means data=day7_hosp_reg;
+287        class region;
+288        var hospitalization_rate;
+289        run;
+NOTE: There were 8 observations read from the data set WORK.DAY7_HOSP_REG.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+290
+291        *NE highest, but South much closer;
+292        *MW lowest;
+293        *Other missing info;
+294
+295
+296        *Finally, let’s look at the data at the state level:
+297        4.	At the beginning of the study period (on June 1, 2020), which state or territory had the highest and which state or territory had the lowest number of (a) new tests, (b) new confirmed cases, and (c) new deaths? ;
+298        proc sort data=mylib.daily_covid_change;
+299        by newcases1;
+300        run;
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: The data set MYLIB.DAILY_COVID_CHANGE has 8 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+301
+302        proc print data=mylib.daily_covid_change;
+303        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+304        *HIGH: Massachusettts: 3840;
+305        *LOW: 7 states and provinces had 0 cases;
+306
+307        proc sort data=mylib.daily_covid_change;
+308        by newcases7;
+309        run;
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: The data set MYLIB.DAILY_COVID_CHANGE has 8 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+310
+311        proc print data=mylib.daily_covid_change;
+312        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+313        *HIGH: California: 2022;
+314        *LOW: 8 states and provinces had 0 cases;
+315
+316        data mylib.total_covid_change;
+317        set mylib.daily_covid_change;
+318        newcases_total = newcases1 + newcases2 + newcases3 + newcases4 + newcases5 + newcases6 + newcases7;
+319        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: The data set MYLIB.TOTAL_COVID_CHANGE has 8 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+320
+321        proc sort data=mylib.total_covid_change;
+322        by newcases_total;
+323        run;
+NOTE: There were 8 observations read from the data set MYLIB.TOTAL_COVID_CHANGE.
+NOTE: The data set MYLIB.TOTAL_COVID_CHANGE has 8 observations and 18 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+324
+325        proc print data=mylib.total_covid_change;
+326        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.TOTAL_COVID_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+327
+328
+329        *5.	Select one state/territory from each of the five regions. (NOTE: your selections are completely up to you.) Compare trends in daily (a) new tests, (b) new confirmed cases, and (c) new deaths across the study period for the selected states and/or territories. Do you see different or similar patterns across the five selected locations?  6 points;
+330
+331        proc print data=mylib.daily_covid_change;
+332        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+333
+334        *select the states/territories;
+335        data daily_covid_change_select;
+336        set mylib.daily_covid_change;
+337        selected = 0;
+338        if province_state = 'Georgia' then selected = 1;
+339        if province_state = 'Connecticut' then selected = 1;
+340        if province_state = 'Washington' then selected = 1;
+341        if province_state = 'Missouri' then selected = 1;
+342        if province_state = 'Puerto Rico' then selected = 1;
+343        run;
+
+NOTE: There were 8 observations read from the data set MYLIB.DAILY_COVID_CHANGE.
+NOTE: The data set WORK.DAILY_COVID_CHANGE_SELECT has 8 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+344
+345        *keep only the selected states/territories;
+346        data daily_covid_change_selected;
+347        set daily_covid_change_select;
+348        where selected = 1;
+349        keep province_state newcases1 newcases2 newcases3 newcases4 newcases5 newcases6 newcases7;
+350        run;
+
+NOTE: There were 5 observations read from the data set WORK.DAILY_COVID_CHANGE_SELECT.
+      WHERE selected=1;
+NOTE: The data set WORK.DAILY_COVID_CHANGE_SELECTED has 5 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+351
+352        proc print data=daily_covid_change_selected;
+353        run;
+
+NOTE: There were 5 observations read from the data set WORK.DAILY_COVID_CHANGE_SELECTED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+354
+355        *transpose for plotting;
+356        proc transpose data=daily_covid_change_selected out=daily_covid_change_selected_t;
+357        id province_state;
+358        run;
+NOTE: The data set WORK.DAILY_COVID_CHANGE_SELECTED_T has 7 observations and 6 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+359
+360        proc print data=daily_covid_change_selected_t;
+361        run;
+
+NOTE: There were 7 observations read from the data set WORK.DAILY_COVID_CHANGE_SELECTED_T.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+362
+363        data daily_covid_change_selected_t2;
+364        set daily_covid_change_selected_t;
+365        study_day=_n_;
+366        run;
+
+NOTE: There were 7 observations read from the data set WORK.DAILY_COVID_CHANGE_SELECTED_T.
+NOTE: The data set WORK.DAILY_COVID_CHANGE_SELECTED_T2 has 7 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+367
+368        title1 "State Case Studies: New Confirmed COVID-19 US Cases";
+369        footnote1 "Source: COVID-19 Data from the Center for Systems Science and Engineering at Johns Hopkins University";
+370        proc sgplot data=daily_covid_change_selected_t2;
+371         series x=study_day y=Puerto_Rico;
+372         series x=study_day y=Missouri;
+373         series x=study_day y=Connecticut;
+374         series x=study_day y=Washington;
+375         series x=study_day y=Georgia;
+376        yaxis label="New Confirmed COVID-19 cases";
+377        xaxis label="Study Day
+378        (June 1-June 7, 2020)";
+379        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.10 seconds
+      
+
+380
+381        * STEP 2: Please see the data brief for summarized results.
